@@ -32,4 +32,4 @@ complex combinations, we prefer to have a specific page for those games.
 Lastly, we have a number of Appendicies with some relatively hard-to-find
 material worth highlighting, including [Lowball Scales](lowball-scales.md),
 [The Sevens Rule](sevens-rule.md), and better "outs" calculations for
-[Hold'em](killer-cards-holdem.md) [Omaha](killer-cards-omaha.md).
+[Hold'em](killer-cards-holdem.md) and [Omaha](killer-cards-omaha.md).
