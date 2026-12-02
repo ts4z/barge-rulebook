@@ -8,3 +8,5 @@ texput.log
 book
 tmp
 latexify/latexify
+latexify/mdcombine/mdcombine
+COMBINED.md

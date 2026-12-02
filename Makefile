@@ -13,6 +13,7 @@ help:
 	@echo "barge-rulebook targets:"
 	@echo " rulebook.pdf ................................build PDF rulebook"
 	@echo " update-rulebook-on-barge-site ... publish PDF to barge.org repo"
+	@echo " COMBINED.md ................... whole book as one Markdown file"
 	@echo
 	@echo "That is, you probably want:"
 	@echo "  make update-rulebook-on-barge-site"
@@ -55,11 +56,17 @@ book: src/*.md src/*.latex
 latexify/latexify: latexify/*.go latexify/go.mod latexify/go.sum
 	(cd latexify && go build .)
 
+latexify/mdcombine/mdcombine: latexify/mdcombine/*.go latexify/mdbook/*.go latexify/go.mod latexify/go.sum
+	(cd latexify && go build -o mdcombine/mdcombine ./mdcombine)
+
+COMBINED.md: latexify/mdcombine/mdcombine src/*.md
+	latexify/mdcombine/mdcombine --output $@
+
 rulebook.latex: latexify/latexify src/*.md src/*.latex
 	latexify/latexify --need-lines 8
 
 clean:
-	-rm $(ALL) *.dvi rulebook.aux rulebook.latex rulebook.toc \
+	-rm $(ALL) COMBINED.md *.dvi rulebook.aux rulebook.latex rulebook.toc \
 		rulebook.out *.log *~ src/*~
 	-rm -rf book tmp
 
