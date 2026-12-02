@@ -89,6 +89,7 @@
   - [Sohe (Simultaneous Omaha/Hold'em)](sohe-simultaneous-omaha-holdem.md)
   - [Stud High/Low Eight-or-Better](stud-high-low-eight-or-better.md)
   - [Stud High/Low No Qualifier](stud-high-low-no-qualifier.md)
+  - [Super Hold'em](super-holdem.md)
   - [Super Stud](super-stud.md)
   - [Sviten Special](sviten-special.md)
   - [Texas Hold'em](texas-holdem.md)
