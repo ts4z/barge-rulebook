@@ -84,6 +84,7 @@
   - [Rio Bravo (Hold'em Variation)](rio-bravo.md)
   - [Scrotum](scrotum.md)
   - [Seven Card Stud](seven-card-stud.md)
+  - [SHESHE (Simultaneous Hold'em and Super Hold'em)](sheshe-simultaneous-holdem-and-super-holdem.md)
   - [Short Deck Omaha](short-deck-omaha.md)
   - [Short Deck Texas Hold'em](short-deck-texas-holdem.md)
   - [Sohe (Simultaneous Omaha/Hold'em)](sohe-simultaneous-omaha-holdem.md)
