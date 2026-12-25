@@ -39,6 +39,7 @@ omaha-high:omaha-high-only
 omaha:omaha-high-only
 stud:seven-card-stud
 variants:poker-games
+baducey:badeucy
 _EOF
 }
 
