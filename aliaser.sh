@@ -31,6 +31,8 @@ drawmaha:dramaha
 holdem:texas-holdem
 lowball:california-lowball
 mississippi-stud-and-variants:mississippi-stud
+mississipi-stud-and-variants:mississippi-stud
+mississipi-stud:mississippi-stud
 nit-cards:nit-levels
 omaha-8:omaha-high-low-eight-or-better
 omaha-high:omaha-high-only
