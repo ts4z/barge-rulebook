@@ -499,7 +499,7 @@ func (r *Renderer) renderRawHTML(w util.BufWriter, source []byte, node ast.Node,
 }
 
 func EscapeSpecials(s string) string {
-	return latexReplacer.Replace(s)
+	return latexReplacer.Replace(suitSelectorStripper.Replace(s))
 }
 
 // escapeLatexText escapes special LaTeX characters in text

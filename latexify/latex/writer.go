@@ -3,6 +3,18 @@ package latex
 import (
 	"fmt"
 	"io"
+	"strings"
+)
+
+// suitSelectorStripper removes the variation selectors U+FE0E (text) and
+// U+FE0F (emoji) following a card suit.  The suits are colored by
+// \newunicodechar in setup.latex, and TeX would otherwise try to typeset the
+// selector as a character of its own.
+var suitSelectorStripper = strings.NewReplacer(
+	"♠\uFE0E", "♠", "♠\uFE0F", "♠",
+	"♥\uFE0E", "♥", "♥\uFE0F", "♥",
+	"♦\uFE0E", "♦", "♦\uFE0F", "♦",
+	"♣\uFE0E", "♣", "♣\uFE0F", "♣",
 )
 
 // SectionAwareWriter implements LatexWriter for writing to a file
@@ -31,9 +43,9 @@ func (w *SectionAwareWriter) writeNeedSpace(extra int) {
 	}
 }
 
-// WriteText writes raw text/LaTeX to the output
+// WriteText writes raw text/LaTeX to the output, normalizing card suits
 func (w *SectionAwareWriter) WriteText(s string) {
-	fmt.Fprint(w.writer, s)
+	suitSelectorStripper.WriteString(w.writer, s)
 }
 
 // WriteComment writes a LaTeX comment

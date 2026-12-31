@@ -12,11 +12,18 @@ additional-css = ["suit-colors.css"]
 optional = true
 
 [preprocessor.replace.list]
-# List the patterns and their replacements
-"♠" = "<span class='spade-symbol'>♠</span>"
-"♥" = "<span class='heart-symbol'>♥</span>"
-"♦" = "<span class='diamond-symbol'>♦</span>"
-"♣" = "<span class='club-symbol'>♣</span>"
+# List the patterns and their replacements.
+#
+# Suits in the Markdown should be bare, but browsers may still draw them as emoji,
+# which ignore CSS colors and come in only two colors.  U+FE0E (text style) inside
+# the span prevents that, so that suit-colors.css applies.  It also takes
+# precedence over a stray U+FE0F (emoji style) in the Markdown.  Don't add
+# patterns that include the selector: mdbook-replace applies patterns in random
+# order.
+"♠" = "<span class='spade-symbol'>♠\uFE0E</span>"
+"♥" = "<span class='heart-symbol'>♥\uFE0E</span>"
+"♦" = "<span class='diamond-symbol'>♦\uFE0E</span>"
+"♣" = "<span class='club-symbol'>♣\uFE0E</span>"
 
 [output.html.print]
 enable = false

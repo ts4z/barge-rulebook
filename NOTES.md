@@ -160,13 +160,22 @@ that hard to recreate, if we have to.
 
 Colored suit symbols exist in both the LaTeX version and the `mdbook` version.
 
+Suits are represented as Unicode characters in Markdown source and HTML output.
+These come in one of three versions: plain, forced-monochrome (U+FE0E), and
+forced-emoji (U+FE0F).  The latter two are the same Unicode codepoint followed
+by those modifiers.
+
+In the Markdown source, suits can appear in any of these ways, but plain is
+preferred (no version selector).
+
 In the LaTeX version, there is a small amount of TeX code that replaces all of
 these characters with colorized versions, as well as replacing ✕ with a
 mathematical version that TeX doesn't mind.
 
 In the `mdbook` version, we use a string substitution to inject a `span` around
 suit symbols which declares a CSS class, and we attach a color to the CSS
-class.
+class.  The substitution also adds U+FE0E, since browsers don't apply CSS colors
+to emoji.
 
 ### HTML entities and left/right quotes
 

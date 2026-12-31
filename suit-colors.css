@@ -17,3 +17,26 @@
 .diamond-symbol {
     color: blue;
 }
+
+/*
+ * mdBook's dark themes.  Black spades vanish against these backgrounds, and the
+ * other suits are hard to read, so use lighter versions.  Printed pages have a
+ * white background regardless of theme, so they keep the colors above.
+ */
+@media not print {
+    :is(.coal, .navy, .ayu) .spade-symbol {
+        color: white;
+    }
+
+    :is(.coal, .navy, .ayu) .heart-symbol {
+        color: #ff5c5c;
+    }
+
+    :is(.coal, .navy, .ayu) .club-symbol {
+        color: #3ecf5e;
+    }
+
+    :is(.coal, .navy, .ayu) .diamond-symbol {
+        color: #5cadff;
+    }
+}
